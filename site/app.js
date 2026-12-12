@@ -128,10 +128,35 @@
     '<div class="path-side"><div class="label">复制下面的起始 Prompt</div><div class="path-code">'+e(p.prompt)+'</div><div class="path-actions"><button type="button" id="path-copy">复制实操指令 ↗</button><a href="'+external(p.url)+'" target="_blank" rel="noopener noreferrer">'+e(p.label)+' ↗</a></div></div>';
     document.getElementById("path-copy").addEventListener("click",function(){copyValue(p.prompt);});
   }
-  document.querySelectorAll(".path-tab").forEach(function(btn){btn.addEventListener("click",function(){renderPath(btn.dataset.path);});});
+  var pathTabs=Array.from(document.querySelectorAll(".path-tab"));
+  pathTabs.forEach(function(btn,index){
+    btn.addEventListener("click",function(){renderPath(btn.dataset.path);});
+    btn.addEventListener("keydown",function(event){
+      var next;
+      switch(event.key){
+        case "ArrowRight": next=(index+1)%pathTabs.length; break;
+        case "ArrowLeft": next=(index+pathTabs.length-1)%pathTabs.length; break;
+        case "Home": next=0; break;
+        case "End": next=pathTabs.length-1; break;
+        default: return;
+      }
+      event.preventDefault();
+      renderPath(pathTabs[next].dataset.path);
+      pathTabs[next].focus();
+    });
+  });
 
   var topics=["全部","团队案例","Claude Code","Agent 设计","多 Agent","Skills","MCP 工具","Agent 记忆","Agent SDK","Hooks","Plugins","长任务","安全与评估","企业落地","真实配置","成本与优化","行业报告"];
   function renderTopics(){
+    var buttons=document.querySelectorAll("#topic-bar [data-topic]");
+    if(buttons.length){
+      buttons.forEach(function(btn){
+        var active=btn.dataset.topic===topic;
+        btn.classList.toggle("is-selected",active);
+        btn.setAttribute("aria-pressed",String(active));
+      });
+      return;
+    }
     document.getElementById("topic-bar").innerHTML=topics.map(function(t){
       return '<button type="button" class="topic-chip'+(topic===t?' is-selected':'')+'" data-topic="'+e(t)+'" aria-pressed="'+(topic===t)+'">'+e(t)+'</button>';
     }).join("");
@@ -152,12 +177,33 @@
     });
   }
   function renderSources(){
+    if (!library.length) {
+      document.getElementById("visible-count").textContent="资料库暂不可用";
+      if (document.querySelector("#sources .load-note")) return;
+      document.querySelectorAll('#sources').forEach(section => {
+        section.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; });
+        const message = document.createElement('div');
+        message.className = 'load-note';
+        message.setAttribute('role','status');
+        message.textContent = '官方资料目录未能加载。请检查网络连接后刷新页面。';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'load-retry';
+        retry.textContent = '刷新页面';
+        retry.addEventListener('click', () => location.reload());
+        message.append(retry);
+        const heading = section.querySelector('.section-heading,.section-head');
+        if (heading) heading.after(message);
+        else section.prepend(message);
+      });
+      return;
+    }
     var result=matched();
     document.getElementById("visible-count").textContent="找到 "+result.length+" / "+library.length+" 条原始资料";
     var active=result.slice(0,shown);
     document.getElementById("source-list").innerHTML=active.map(function(item){
       return '<article class="source-card"><div class="source-meta"><span class="source-type">'+e(item.type)+' · '+e(item.topic)+'</span><span>'+e(item.date)+'</span></div>'+
-      '<h3>'+e(item.title)+'</h3><p>'+e(item.description)+'</p><div class="source-footer"><span>'+e(item.id)+' / ANTHROPIC PUBLIC</span><a href="'+external(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="打开官方来源：'+e(item.title)+'">查看原文 ↗</a></div></article>';
+      '<h3>'+e(item.title)+'</h3><p>'+e(item.description)+'</p><div class="source-footer"><span>'+e(item.id)+' / ANTHROPIC PUBLIC</span><a href="'+external(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="查看原文 ↗ · '+e(item.title)+'">查看原文 ↗</a></div></article>';
     }).join("");
     document.getElementById("empty-state").hidden=result.length!==0;
     document.getElementById("show-more").hidden=shown>=result.length;
@@ -188,15 +234,332 @@
   });
   document.addEventListener("keydown",function(ev){
     if(ev.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){
-      ev.preventDefault();document.getElementById("library-search").focus();location.hash="sources";
+      ev.preventDefault();document.documentElement.classList.add("show-source");location.hash="sources";document.getElementById("library-search").focus({preventScroll:true});
     }
   });
-  var mobile=document.querySelector(".mobile-menu-toggle"),mobilenav=document.getElementById("mobile-nav");
-  mobile.addEventListener("click",function(){
-    var expanded=mobile.getAttribute("aria-expanded")==="true";
-    mobile.setAttribute("aria-expanded",String(!expanded));mobilenav.hidden=expanded;
-  });
-  mobilenav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){mobilenav.hidden=true;mobile.setAttribute("aria-expanded","false");});});
   renderTeams();renderMethods();renderPath("engineer");renderSources();
   document.getElementById("resource-count").textContent=String(library.length);
+})();
+
+
+/* Bilingual task reader. The share link only carries the selected public example. */
+;(() => {
+  'use strict';
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const langKey = 'anthropic-claude-code-agent-handbook.language';
+  const params = new URLSearchParams(location.search);
+  let saved = '';
+  try { saved = localStorage.getItem(langKey) } catch {}
+  const requested = params.get('lang');
+  const valid = lang => ['zh', 'en'].includes(lang);
+  let english = valid(requested) ? requested === 'en' : valid(saved) ? saved === 'en' :
+      !/^zh(?:-|$)/i.test(navigator.language || 'zh');
+  const t = (zh, en) => english ? en : zh;
+  const current = new Map();
+  const pick = (key, options) => {
+    const index = options.indexOf(params.get(key));
+    return index < 0 ? 0 : index;
+  };
+  const status = one('.book-pop');
+  let delay;
+  function say(message) {
+    status.textContent = message;
+    clearTimeout(delay);
+    delay = setTimeout(() => { status.textContent = '' }, 3000);
+  }
+  const manual = one('.manual-copy');
+  async function copy(value, result) {
+    try {
+      await navigator.clipboard.writeText(value);
+      say(result || t('已复制，可直接粘贴','Copied to clipboard'));
+    } catch {
+      const field = manual.querySelector('textarea');
+      field.value = value;
+      field.rows = value.length < 50 ? 1 : 5;
+      if (!manual.open) manual.showModal();
+      field.focus();
+      field.select();
+    }
+  }
+  function choose(selector,fn) {
+    const items = all(selector);
+    return items.map((item,i) => {
+      item.addEventListener('click', () => {
+        items.forEach((el,j) => el.setAttribute('aria-pressed', String(j===i)));
+        fn(i);
+      });
+      return item;
+    });
+  }
+  const lang = one('.book-lang');
+  const menu = one('.book-more');
+  const toggle = one('.book-menu');
+  function openMenu(show) {
+    menu.hidden = !show;
+    menu.classList.toggle('open', show);
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.querySelector('path').setAttribute('d', show ? 'M5 5l14 14M5 19L19 5' : 'M3 7h18M3 12h18M3 17h18');
+    toggle.setAttribute('aria-label',show ? t('关闭菜单','Close menu') : t('打开菜单','Open menu'));
+  }
+  toggle.addEventListener('click', () => openMenu(menu.hidden));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && !menu.hidden) openMenu(false);
+    const wx = event.target.closest('.book-wechat, [data-copy-wechat], [data-wechat], [data-copy="wechat"], [data-copy="AIPMAndy"], #wechatCopy');
+    if (wx) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      copy('AIPMAndy', t('已复制微信号 AIPMAndy','WeChat ID copied · AIPMAndy'));
+    }
+  },true);
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !one('.book-bar').contains(e.target)) openMenu(false);
+  });
+  matchMedia('(min-width:1024px)').addEventListener('change', () => openMenu(false));
+  one('.book-share').addEventListener('click', () => {
+    const address = new URL(document.querySelector('link[rel="canonical"]').href);
+    current.forEach((value,key) => address.searchParams.set(key,value));
+    address.searchParams.set('lang', t('zh','en'));
+    copy(address.href,t('已复制分享链接','Share link copied'));
+  });
+  all('[data-lesson-copy]').forEach(button => button.addEventListener('click', () => {
+    copy(button.closest('.practice').querySelector('p').innerText);
+  }));
+  function showTarget(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id==='edition' || el.closest('.original-source,.book-end')) root.classList.add('show-source');
+    if (el.matches('details')) el.open = true;
+    const detail = el.querySelector('details.lesson-detail');
+    if (detail) detail.open = true;
+    const trigger = el.querySelector('.team-trigger');
+    if (trigger?.getAttribute('aria-expanded') === 'false') trigger.click();
+  }
+  document.addEventListener('click',event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) showTarget(anchor.hash.slice(1));
+  });
+  window.addEventListener('hashchange',() => showTarget(location.hash.slice(1)));
+  function jumpTo(id) {
+    showTarget(id);
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (location.hash !== '#'+id) location.hash = id;
+    node.tabIndex = -1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
+  const cases = [
+  [
+    "2",
+    "修复 Bug",
+    "Fix a bug",
+    "先写失败测试",
+    "Reproduce the bug",
+    "根据我提供的复现步骤，只读定位相关文件，列出最小失败测试。等我确认后再修改，返回变更差异和测试结果。",
+    "Use my reproduction steps to locate the relevant files in read-only mode. Propose the smallest failing test. Wait for approval before editing, then show the diff and test output.",
+    "repro.spec.ts"
+  ],
+  [
+    "5",
+    "数据看板",
+    "Dashboard",
+    "先验算一列数据",
+    "Check a column by hand",
+    "用虚构的订单 CSV 做一张可筛选的图。标出重复和缺失记录，写出计算公式，手算三行并和图表对照。",
+    "Build a filterable chart with a fictional orders CSV. Flag duplicates and missing values, document the formula, and check three rows against the chart by hand.",
+    "orders.csv"
+  ],
+  [
+    "8",
+    "交互原型",
+    "Prototype",
+    "先画出异常状态",
+    "Design for failure",
+    "根据已授权的界面草图，列出加载、空白、成功、失败和无权限五种状态。生成本地交互原型，逐一检查键盘操作。",
+    "Use the approved sketch to list loading, empty, success, failure and permission states. Make a local prototype and test keyboard access for each state.",
+    "preview.html"
+  ],
+  [
+    "7",
+    "广告分析",
+    "Campaign",
+    "先查分母，再改标题",
+    "Check the denominator",
+    "对虚构广告表按渠道汇总展示量、点击量与支出。重算点击率和单次点击成本，为低点击率渠道起草两种标题，只保留草稿。",
+    "Group the fictional ad data by channel. Recompute click rate and cost per click from totals. Write two headlines for the weakest channel and keep them as drafts.",
+    "drafts.md"
+  ]
+];
+
+  const keys = cases.map(item => item[0]);
+  let selected = pick('case', keys);
+  const buttons = choose('.cases button',i => {selected = i;renderTask()});
+  function renderTask() {
+    const [id,,,name,translated,brief,translatedBrief,file] = cases[selected];
+    current.set('case',id);
+    buttons.forEach((b,j) => b.setAttribute('aria-pressed',String(selected===j)));
+    one('.case-no').textContent = 'CASE ' + id.padStart(2,'0') + ' / 10';
+    one('#case-title').textContent = t(name,translated);
+    one('#case-input').textContent = t(brief,translatedBrief);
+    one('#filename').textContent = file;
+    one('#read-case').href = '#team-' + id;
+    one('.rosette').style.transform = 'rotate(' + (selected*40) + 'deg)';
+  }
+  one('#copy-case').addEventListener('click',() => copy(one('#case-input').textContent));
+
+  // The companion index points to the same roles, chapter IDs and templates as the full edition.
+  const entries = [
+  [
+    "Data infrastructure",
+    "Review a redacted log. Rank three possible causes, cite the supporting lines and propose read-only checks. Leave production systems untouched."
+  ],
+  [
+    "Product engineering",
+    "Start with one reproducible bug. Identify the relevant files and write a failing test. Request approval before changing code and report the test result."
+  ],
+  [
+    "Security engineering",
+    "Read the sanitized configuration plan. Identify permission and network changes, document the affected resources and prepare questions for the owner. Do not apply the plan."
+  ],
+  [
+    "Inference engineering",
+    "Choose a small function, list boundary conditions and define the expected result for each. Compare the two implementations on identical inputs."
+  ],
+  [
+    "Data visualization",
+    "Use a fictional order CSV to make a filterable dashboard. State how missing items affect the totals and verify three rows by hand."
+  ],
+  [
+    "Product engineering and API knowledge",
+    "Trace one feature from its entry point to the data it uses. Cite paths and line numbers and leave the repository unchanged."
+  ],
+  [
+    "Growth marketing",
+    "Calculate click rates from total clicks and impressions in a fictional dataset. Draft two headlines for the weakest channel. Keep both as drafts."
+  ],
+  [
+    "Product design",
+    "Create an interactive prototype using an approved sketch. Include loading, empty, success, failure and permission states. Test them with a keyboard."
+  ],
+  [
+    "Reinforcement learning",
+    "Plan one change limited to two files. Define a checkpoint, test and rollback step. Report the evidence from each trial and note untested cases."
+  ],
+  [
+    "Legal operations",
+    "Use fictional requests to prototype a routing tool. Group them by deadline and owner. Flag missing facts for a qualified reviewer."
+  ]
+];
+  const finder = one('#index-search');
+  const list = one('#index-results');
+  const more = one('#index-more');
+  const tally = one('#index-tally');
+  let limit = 5;
+  function node(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+  function renderIndex() {
+    const query = finder.value.trim().toLowerCase();
+    const hits = entries.map(([title,brief],index)=>({title,brief,index})).filter(row =>
+      (row.title+' '+row.brief).toLowerCase().includes(query)
+    );
+    const fragment = document.createDocumentFragment();
+    hits.slice(0,limit).forEach(({title,brief,index}) => {
+      const detail = document.createElement('details');
+      const n = String(index+1).padStart(2,'0');
+      const heading = node('summary',title);
+      heading.prepend(node('span',n));
+      const intro = node('p',brief);
+      const action = node('button','Copy exercise');
+      action.type='button';
+      action.addEventListener('click',() => copy(title+'\n\n'+brief));
+      const original = node('a','Full version in Chinese ↗');
+      original.href='#team-'+(index+1);
+      detail.append(heading,intro,action,original);
+      fragment.append(detail);
+    });
+    list.replaceChildren(fragment);
+    tally.textContent = hits.length ? hits.length + ' of ' + entries.length : 'No matches. Try a shorter term.';
+    more.hidden = hits.length <= limit;
+    more.textContent = 'Show all '+hits.length;
+  }
+  finder.addEventListener('input',()=>{limit=5;renderIndex()});
+  one('#index-clear').addEventListener('click',()=>{
+    finder.value='';
+    limit=5;
+    renderIndex();
+    finder.focus();
+  });
+  more.addEventListener('click',()=>{
+    limit=entries.length;
+    renderIndex();
+    list.querySelectorAll('summary')[5]?.focus();
+  });
+  renderIndex();
+
+  // This exercise runs entirely on this page, including feedback and reset.
+  const checkForm = one('#practice-check form');
+  const result = checkForm.querySelector('.feedback');
+  checkForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const v = Object.fromEntries(new FormData(checkForm));
+    const matches = Number(v.rate)===4 && v.zero==='2';
+    result.textContent = matches ? "Correct. 40 clicks divided by 1,000 views gives 4%. A rate for Ad C is undefined because it has no views." : "Try again. Add the counts before dividing. Check whether a rate is defined when there are no views.";
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:'nearest'});
+  });
+  checkForm.addEventListener('input', () => { result.textContent = '' });
+  checkForm.addEventListener('reset', () => {
+    result.textContent = '';
+    checkForm.querySelector('input,select').focus();
+  });
+  all('.to-index,.end-index,.read-return a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.closest('dialog')?.close();
+      jumpTo('field-index');
+    });
+  });
+
+  const title = document.title;
+  const desc = one('meta[name="description"]');
+  const summary = desc.content;
+  function localize() {
+    root.lang = t('zh-CN','en');
+    lang.lang = t('en','zh-CN');
+    lang.setAttribute('aria-label',t('EN · Switch to English','中文 · 切换到中文'));
+    document.title = t(title,lang.dataset.title);
+    desc.content = t(summary,lang.dataset.description);
+    openMenu(false);
+    all('[data-zh-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.zhLabel,el.dataset.enLabel)));
+    renderTask();
+  }
+  lang.addEventListener('click', () => {
+    english = !english;
+    const code = t('zh','en');
+    try { localStorage.setItem(langKey,code) } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang',code);
+      try {history.replaceState(history.state,'',url)} catch {}
+    }
+    root.classList.toggle('show-source',!!one('.original-source') && scrollY > one('.colophon').offsetTop);
+    localize();
+  });
+  localize();
+  if (location.hash) requestAnimationFrame(() => {
+    const id = location.hash.slice(1);
+    showTarget(id);
+    document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+  });
 })();

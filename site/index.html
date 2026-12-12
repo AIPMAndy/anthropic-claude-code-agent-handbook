@@ -3,68 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f3ec">
-  <title>Claude Code 中文教程：Agent 实践图鉴｜AI酋长Andy</title>
-  <meta name="description" content="Claude Code 中文教程与 Agent 开源实战手册：6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料。免费开源，非 Anthropic 官方，与 Anthropic 无关。作者 AI酋长Andy。">
+  <meta name="theme-color" content="#faf6ed">
+  <title>Claude Code 实践图鉴 · 10 个团队的 Agent 案例与练习｜Andy</title>
+  <meta name="description" content="从团队案例入手，练习用 Claude Code 修复 Bug、核验报表与制作交互原型。附公开研究索引、练习指令和中文 PDF，非 Anthropic 官方。">
   <link rel="canonical" href="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="Claude Code 中文教程：Agent 实践图鉴｜AI酋长Andy">
-  <meta property="og:description" content="Claude Code 中文教程与 Agent 开源实战手册：6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料。免费开源，非 Anthropic 官方，与 Anthropic 无关。作者 AI酋长Andy。">
+  <meta property="og:title" content="Claude Code 实践图鉴 · 10 个团队的 Agent 案例与练习｜Andy">
+  <meta property="og:description" content="从团队案例入手，练习用 Claude Code 修复 Bug、核验报表与制作交互原型。附公开研究索引、练习指令和中文 PDF，非 Anthropic 官方。">
   <meta property="og:url" content="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/">
   <meta property="og:image" content="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AIPMAndy">
-  <meta name="twitter:title" content="Claude Code 中文教程：Agent 实践图鉴｜AI酋长Andy">
-  <meta name="twitter:description" content="Claude Code 中文教程与 Agent 开源实战手册：6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料。免费开源，非 Anthropic 官方，与 Anthropic 无关。作者 AI酋长Andy。">
+  <meta name="twitter:title" content="Claude Code 实践图鉴 · 10 个团队的 Agent 案例与练习｜Andy">
+  <meta name="twitter:description" content="从团队案例入手，练习用 Claude Code 修复 Bug、核验报表与制作交互原型。附公开研究索引、练习指令和中文 PDF，非 Anthropic 官方。">
   <meta name="twitter:image" content="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/assets/social-preview.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/AIPMAndy#person","name":"AI酋长Andy","alternateName":["AI Chief Andy","Andy Liu","AIPMAndy"],"url":"https://metaver.vip/","sameAs":["https://x.com/AIPMAndy","https://github.com/AIPMAndy","https://metaver.vip/","https://aipmandy.github.io/"],"jobTitle":"连续创业者（AI + 产品方法论），前腾讯/百度 AI 产品专家，大模型独角兽前 VP","description":"AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）：前腾讯/百度 AI 产品专家，大模型独角兽前 VP，现专注 AI + 产品方法论创业。"},{"@type":"WebSite","alternateName":"Claude Code 中文教程","@id":"https://aipmandy.github.io/anthropic-claude-code-agent-handbook/#website","url":"https://aipmandy.github.io/anthropic-claude-code-agent-handbook/","name":"Claude Code 中文教程：Agent 实践图鉴","description":"Claude Code 中文教程与 Agent 开源实战手册：6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料。免费开源，非 Anthropic 官方，与 Anthropic 无关。作者 AI酋长Andy。","inLanguage":"zh-CN","author":{"@id":"https://github.com/AIPMAndy#person"},"publisher":{"@id":"https://github.com/AIPMAndy#person"}}]}</script>
-<link rel="alternate" type="text/plain" href="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/site/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="https://aipmandy.github.io/anthropic-claude-code-agent-handbook/llms.txt" title="llms.txt">
+<meta property="og:image:alt" content="Claude Code 实践图鉴 · 10 个团队的 Agent 案例与练习｜Andy">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="preload" as="script" href="data.js">
+<link rel="preload" as="script" href="source-audit.js">
+<link rel="preload" as="script" href="app.js">
+<link rel="expect" href="#localized-ui" blocking="render">
 </head>
 <body>
-<a href="#main" class="skip-link">跳到正文</a>
-<div class="notice"><span class="little-star">✳</span> 独立开源研究项目 · 根据 Anthropic 官方公开资料整理 · <strong>非 Anthropic 官方网站，与 Anthropic 无关</strong><a href="#sources">查看证据来源 <span aria-hidden="true">↗</span></a></div>
-<header class="masthead">
-  <div class="wrap nav-inner">
-    <a class="wordmark" href="#home" aria-label="返回首页"><span class="brand-mark" aria-hidden="true">✳</span><span>THE AGENT <em>ATLAS</em></span></a>
-    <nav class="desktop-nav" aria-label="主导航">
-      <a href="#teams">内部团队</a><a href="#methods">方法体系</a><a href="#paths">实战路线</a><a href="#sources">资料图书馆</a>
-    </nav>
-    <div class="nav-actions"><a class="nav-gh" href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="nav-contact" href="#contact">联系作者 <span aria-hidden="true">↗</span></a></div>
-    <button class="mobile-menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+<a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
+<header class="book-bar">
+  <div class="book-in">
+    <a class="book-brand" href="#home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4H3v16h4m10 0h4V4h-4M8 9l3 3-3 3m5 0h3"/></svg>Agent Atlas</a>
+    <nav class="book-links" data-zh-label="主导航" data-en-label="Main navigation" aria-label="主导航"><a href="#teams"><span class="cn-text" lang="zh-CN">团队案例</span><span class="en-text" lang="en">Cases (ZH)</span></a><a href="#methods"><span class="cn-text" lang="zh-CN">协作模式</span><span class="en-text" lang="en">Patterns (ZH)</span></a><a href="#paths"><span class="cn-text" lang="zh-CN">学习路径</span><span class="en-text" lang="en">Paths (ZH)</span></a><a href="#sources"><span class="cn-text" lang="zh-CN">资料库</span><span class="en-text" lang="en">Sources (ZH)</span></a><a href="#contact"><span class="cn-text" lang="zh-CN">联系作者</span><span class="en-text" lang="en">Contact</span></a><a class="en-text" lang="en" href="#field-index">Team case index</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a></nav>
+    <div class="book-utilities">
+
+      <button class="book-lang" type="button" data-title="Claude Code in practice · Agent Atlas by Andy" data-description="Try four Claude Code exercises and trace the public sources behind ten team case studies. Independent guide by Andy." lang="en" aria-label="EN · Switch to English"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="cn-text" lang="zh-CN">EN</span><span class="en-text" lang="en">中文</span></button>
+      <button class="book-menu mobile-menu-toggle" id="book-menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
   </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="手机导航" hidden><a href="#teams">内部团队</a><a href="#methods">方法体系</a><a href="#paths">实战路线</a><a href="#sources">资料图书馆</a><a href="#contact">联系作者</a></nav>
+  <nav class="book-more" id="mobile-nav" data-zh-label="手机导航" data-en-label="Mobile navigation" aria-label="手机导航" hidden><a href="#teams"><span class="cn-text" lang="zh-CN">团队案例</span><span class="en-text" lang="en">Cases (ZH)</span></a><a href="#methods"><span class="cn-text" lang="zh-CN">协作模式</span><span class="en-text" lang="en">Patterns (ZH)</span></a><a href="#paths"><span class="cn-text" lang="zh-CN">学习路径</span><span class="en-text" lang="en">Paths (ZH)</span></a><a href="#sources"><span class="cn-text" lang="zh-CN">资料库</span><span class="en-text" lang="en">Sources (ZH)</span></a><a href="#contact"><span class="cn-text" lang="zh-CN">联系作者</span><span class="en-text" lang="en">Contact</span></a><a class="en-text" lang="en" href="#field-index">Team case index</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a>
+    <a href="downloads/anthropic-claude-code-agent-handbook-guide.pdf" download><span class="cn-text" lang="zh-CN">下载中文 PDF</span><span class="en-text" lang="en">Download PDF (Chinese)</span></a>
+    <a href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
 </header>
+<div class="book-pop" role="status" aria-live="polite"></div>
+<dialog class="manual-copy" aria-labelledby="copy-title">
+  <form method="dialog"><p id="copy-title"><span class="cn-text" lang="zh-CN">浏览器无法自动复制。已选中文字，长按或按 ⌘/Ctrl + C 复制。</span><span class="en-text" lang="en">Automatic copy is unavailable. Press and hold, or use ⌘/Ctrl + C to copy the selection.</span></p>
+  <textarea readonly data-zh-label="手动复制内容" data-en-label="Text to copy" aria-label="手动复制内容"></textarea><button class="action"><span class="cn-text" lang="zh-CN">完成</span><span class="en-text" lang="en">Done</span></button></form>
+</dialog>
 <main id="main">
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="dot"></span> OPEN SOURCE FIELD GUIDE <span class="muted">/ 2026 EDITION</span></div>
-      <h1>Claude Code 中文教程<br><em>让 Agent 真正开始做事。</em></h1>
-      <p class="lead">从 Anthropic 员工真实做过的项目，到 Agent 架构、工具和代码配置。<strong>不是重复新闻，而是把公开方法拆到你能照着做。</strong></p>
-      <div class="hero-buttons"><a href="#paths" class="btn btn-primary">开始实战 <span>↗</span></a><a href="downloads/anthropic-claude-code-agent-handbook-guide.pdf" class="btn btn-outline">免费下载 81 页 PDF <span>↓</span></a></div>
-      <div class="hero-foot"><span>2026.11.10 核查</span><span class="sep">·</span><span>完全免费 / 来源可追溯</span><span class="sep">·</span><span>微信 AIPMAndy（备注「Claude Code」）</span><span class="sep">·</span><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:4px;color:#a94d38">查看服务 ↗</a><span class="sep">·</span><a href="study.html" style="text-decoration:underline;text-underline-offset:4px;color:#a94d38">阅读深度报告 ↗</a></div>
+  <section class="desk" id="home" aria-labelledby="hero-title">
+    <div class="book-in">
+  <div class="atlas-edition">
+    <span><span class="cn-text" lang="zh-CN">公开案例研究 · 非 Anthropic 官方网站，与 Anthropic 无关</span><span class="en-text" lang="en">Independent research · Unaffiliated with Anthropic</span></span>
+    <a href="study.html"><span class="cn-text" lang="zh-CN">阅读研究综述</span><span class="en-text" lang="en">Research notes (ZH)</span> ↗</a>
+  </div>
+  <div class="spread">
+    <div>
+      <p class="folio">THE AGENT ATLAS　 /　 VOL. 01</p>
+      <h1 id="hero-title">Claude Code<br><em><span class="cn-text" lang="zh-CN">实践图鉴</span><span class="en-text" lang="en">in practice</span></em></h1>
+      <p class="dek"><span class="cn-text" lang="zh-CN">看 10 个团队怎样用 Agent 工作。选个案例，复制起步指令，再对照公开资料检查结果。</span><span class="en-text" lang="en">Explore how ten teams use agents. Pick an exercise, copy the brief and compare it with the published case.</span></p>
+      <div class="run"><a class="action" href="#teams"><span class="cn-text" lang="zh-CN">浏览团队案例</span><span class="en-text" lang="en">Team cases (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="ghost" href="downloads/anthropic-claude-code-agent-handbook-guide.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg><span class="cn-text" lang="zh-CN">下载 PDF</span><span class="en-text" lang="en">PDF (ZH)</span></a></div>
     </div>
-    <div class="hero-art" aria-label="Agent 工作流概念图">
-      <div class="art-top"><span class="art-kicker">FROM PROMPT TO PROCESS</span><span class="art-asterisk" aria-hidden="true">✳</span></div>
-      <div class="diagram">
-        <div class="diagram-row"><div class="diagram-box diagram-user"><span class="d-number">01 / INPUT</span><strong>一个真实问题</strong><small>Goal · Constraints · Evidence</small></div></div>
-        <div class="line-arrow"></div>
-        <div class="diagram-row diagram-split"><div class="diagram-box"><span class="d-number">02 / EXPLORE</span><strong>读懂上下文</strong><small>Files · Sources · Tools</small></div><div class="diagram-box"><span class="d-number">03 / EXECUTE</span><strong>分工与行动</strong><small>Agent · Skill · MCP</small></div></div>
-        <div class="line-arrow"></div>
-        <div class="diagram-row"><div class="diagram-box diagram-final"><span class="d-number">04 / VERIFY</span><strong>拿到可验证的结果</strong><small>Tests · Review · Rollback</small><span class="check">✓</span></div></div>
+    <div class="terminal">
+      <div class="term-top"><span>~/agent-atlas</span><span id="filename">repro.spec.ts</span></div>
+      <div class="choices cases"><button type="button" aria-pressed="true"><span class="cn-text" lang="zh-CN">修复 Bug</span><span class="en-text" lang="en">Fix a bug</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">数据看板</span><span class="en-text" lang="en">Chart</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">交互原型</span><span class="en-text" lang="en">Prototype</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">广告分析</span><span class="en-text" lang="en">Ads</span></button></div>
+      <div class="case-brief" aria-live="polite">
+        <span class="case-no">CASE 02</span><h2 id="case-title"><span class="cn-text" lang="zh-CN">先写失败测试</span><span class="en-text" lang="en">Reproduce the bug</span></h2>
+        <p id="case-input"></p>
       </div>
-      <div class="art-caption"><span>THE PRACTICAL LOOP</span><span>研究 · 行动 · 评估</span></div>
+      <div class="term-actions">
+        <button class="action" id="copy-case"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg><span class="cn-text" lang="zh-CN">复制练习指令</span><span class="en-text" lang="en">Copy brief</span></button>
+        <a href="#team-2" id="read-case"><span class="cn-text" lang="zh-CN">展开案例</span><span class="en-text" lang="en">Case (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <svg class="rosette" viewBox="-100 -100 200 200" aria-hidden="true"><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(0)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(15)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(30)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(45)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(60)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(75)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(90)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(105)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(120)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(135)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(150)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(165)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(180)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(195)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(210)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(225)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(240)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(255)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(270)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(285)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(300)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(315)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(330)"/><rect width="22" height="82" x="-11" y="-98" fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(345)"/></svg>
     </div>
   </div>
-</section>
-<section class="numbers"><div class="wrap number-grid">
-  <div><strong>10<span>个</span></strong><p>Anthropic 内部部门实践</p></div><div><strong id="resource-count">108<span>+</span></strong><p>公开研究 / 文档 / 开源入口</p></div><div><strong>6<span>类</span></strong><p>可迁移的 Agent 协作模式</p></div><div class="last-num"><span>只整理公开资料</span><p>官方案例与原创复刻分开标记<br>不接触内部私有系统和源码</p></div>
-</div></section>
+  <div class="references">
+    <a href="#methods"><b>06</b><span class="cn-text" lang="zh-CN">种协作模式</span><span class="en-text" lang="en">Agent patterns (ZH)</span> ↗</a>
+    <a href="#sources"><b id="resource-count">108</b><span class="cn-text" lang="zh-CN">条官方资料</span><span class="en-text" lang="en">Sources (ZH)</span> ↗ <kbd>/</kbd></a>
+    <a href="#practice"><span class="cn-text" lang="zh-CN">用虚构广告做练习</span><span class="en-text" lang="en">Try the ad exercise (ZH)</span> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</div>
+  </section>
+  <div class="colophon" id="andy-links">
+    <div class="book-in">
+      <span class="byline"><b>Andy</b> <span class="cn-text" lang="zh-CN">独立编写</span><span class="en-text" lang="en">Independent guide</span></span>
+      <button class="book-wechat" type="button"><span class="cn-text" lang="zh-CN">微信 AIPMAndy</span><span class="en-text" lang="en">WeChat AIPMAndy</span> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> <span class="cn-text" lang="zh-CN">复制</span><span class="en-text" lang="en">Copy</span></button>
+      <a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy ↗</a>
+      <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">个人官网</span><span class="en-text" lang="en">Andy’s site</span> ↗</a>
+      <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">公司官网</span><span class="en-text" lang="en">Company</span> ↗</a>
+      <a href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
+    </div>
+  </div>
+  <section class="lessons-en en-text" lang="en" id="field-index">
+      <div class="book-in">
+        <div>
+          <div class="folio">ENGLISH EDITION</div><h2>Team case index</h2>
+          <label for="index-search">Search teams</label>
+          <div class="query-row"><input id="index-search" type="search" autocomplete="off" placeholder="Try research or data"><button type="button" id="index-clear">Clear</button></div>
+          <span role="status" id="index-tally"></span>
+          <a class="try-check" href="#practice-check">Try it here · Audit an ad report ↓</a>
+        </div>
+        <div><div id="index-results"></div><button id="index-more" type="button" hidden>Show all</button></div>
+      </div>
+    </section>
+  <section class="lessons-en en-text" lang="en" id="exercises">
+        <div class="book-in"><div class="folio">PRACTICE NOTES / ANDY</div><h2>From a prompt to a reviewable change</h2><section class="quiz-box" id="practice-check" tabindex="-1" aria-labelledby="check-title">
+          <div>
+            <div class="folio">INTERACTIVE EXERCISE</div>
+            <h3 id="check-title">Audit an ad report</h3>
+            <p>A report averages the click rates of two ads. Recalculate the combined click-through rate using these fictional campaign totals.</p><span class="example-lines">Ad A   10 clicks / 100 views
+Ad B   30 clicks / 900 views
+Ad C    0 clicks / 0 views</span>
+            <p class="hint">Divide total clicks by total views, then multiply by 100. Enter a percentage as a number.</p>
+          </div>
+          <form autocomplete="off" method="dialog" aria-labelledby="check-title">
+            <label>Combined click-through rate (%)<input type="number" step="any" min="0" name="rate" inputmode="decimal" required></label><label>What should Ad C show?<select name="zero" required><option value="">Choose an answer</option><option value="0">0%</option><option value="1">100%</option><option value="2">No rate available</option></select></label>
+            <div class="answer"><button class="action" type="submit">Check answer</button><button type="reset">Start over</button></div>
+            <p class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div><a class="to-index" href="#field-index">↑ Back to English index</a></div>
+          </form>
+        </section>
+        <article class="practice">
+          <div><span class="folio">01</span><h3>Map a repository</h3></div>
+          <div><p>Trace a single feature in read-only mode. List the entry point, the call chain and the smallest set of files needed to explain its behavior. Cite paths and line numbers. Flag any inference you cannot verify.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#team-6">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">02</span><h3>Choose a pattern</h3></div>
+          <div><p>Start with one call on a small, checkable input. Add a separate review step if the result needs an independent check. Use parallel workers only when their tasks do not depend on each other.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#methods">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">03</span><h3>Check an ad report</h3></div>
+          <div><p>From a fictional CSV, sum clicks and impressions for each channel before dividing. Report missing denominators and leave the rate blank when the total impressions are zero. Draft two headlines for human review.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#practice">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">04</span><h3>Keep a source trail</h3></div>
+          <div><p>Pick one claim in a case study. Record its original source, the exact scope and what the source leaves unknown. Keep your own exercise separate from the published example.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#sources">Read in Chinese ↗</a></article>
+<a href="#field-index" class="end-index">↑ Back to English index</a>
+</div>
+      </section>
+      <div id="edition" class="source-nag en-text" lang="en">
+        <div class="book-in"><p>The full reference, original exercises and PDF are in Chinese.</p><a href="#teams">Open Chinese reference <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+      </div>
+  <div class="original-source" lang="zh-CN">
+    <div class="read-return en-text" lang="en"><span>Chinese original</span><a href="#field-index">↑ English index</a></div>
 <section class="editorial-section" id="teams">
   <div class="wrap">
     <div class="section-heading"><div><div class="eyebrow">01 / THE PEOPLE</div><h2>一家公司，<br><em>十种工作方式。</em></h2></div><p>2025 年的官方团队访谈里，Claude Code 已经不只是开发工具。点击卡片，查看团队究竟做了什么，以及如何安全复刻。<a href="https://www.anthropic.com/news/how-anthropic-teams-use-claude-code" target="_blank" rel="noopener noreferrer">原始报告 ↗</a></p></div>
@@ -100,9 +193,11 @@
   <div class="terminal"><div class="terminal-head"><span class="traffic"><i></i><i></i><i></i></span><span>terminal — quickstart</span><button type="button" class="terminal-copy" data-copy="python3 scripts/ad_audit.py --input examples/ads/sample_ads.csv --output outputs/ad_report.csv&#10;python3 -m unittest discover -s tests -v">复制命令</button></div><div class="terminal-content"><p><span class="prompt">$</span> <span>python3 scripts/ad_audit.py \</span></p><p class="indent">--input examples/ads/sample_ads.csv \</p><p class="indent">--output outputs/ad_report.csv</p><p class="terminal-ok">✓ CSV audit prepared</p><p><span class="prompt">$</span> python3 -m unittest discover -s tests -v</p><p class="terminal-ok">✓ Checks documented in repo</p><p class="terminal-muted"># 演示数据为虚构样本，不自动投放广告</p></div></div>
 </div></section>
 <section class="contact-section" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">ABOUT THE CURATOR · 广告 / 作者服务</div><h2>读懂 Anthropic。<br><em>用在你的生意上。</em></h2><p>开源手册完全免费。如果你想把这些方法应用到企业 AI 获客、团队协作和 AI 产品落地，可以通过下面的公开渠道联系作者。</p><p class="authorship">整理：AI 酋长 Andy · 星觉科技<br><small>本站与 Anthropic 没有合作、授权或官方背书关系。</small></p></div><div class="contact-card"><span class="small-label">WORK WITH ANDY</span><p class="contact-heading">业务微信</p><div class="wechat-row"><strong>AIPMAndy</strong><button class="copy-wechat" type="button" data-copy="AIPMAndy">复制微信号 ↗</button></div><p class="wechat-sub">微信内搜索添加，建议备注「Claude Code」。</p><div class="contact-divider"></div><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">AI 酋长 Andy 个人官网 <span>↗</span></a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技企业官网 <span>↗</span></a><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">查看服务与合作 <span>↗</span></a></div></div></section>
+</div>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div class="wordmark"><span class="brand-mark">✳</span><span>THE AGENT <em>ATLAS</em></span></div><div class="footer-links"><a href="#home">回到顶部 ↑</a><a href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook" target="_blank" rel="noopener noreferrer">开源仓库 ↗</a><a href="study.html">深度研究报告 ↗</a><a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener noreferrer">完整官方 Docs 索引 ↗</a></div></div><div class="footer-bottom"><span>© 2026 AI 酋长 Andy. 独立教育与研究性整理。</span><span>不使用 Anthropic 官方标识，不复制第三方文章全文。</span><span>截至 2026-11-10 · 自愿维护</span></div></div></footer>
+<footer lang="zh-CN" class="book-end footer"><div class="wrap"><div class="footer-top"><div class="wordmark"><span class="brand-mark">✳</span><span>THE AGENT <em>ATLAS</em></span></div><div class="footer-links"><a href="#home">回到顶部 ↑</a><a href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook" target="_blank" rel="noopener noreferrer">开源仓库 ↗</a><a href="study.html">深度研究报告 ↗</a><a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener noreferrer">完整官方 Docs 索引 ↗</a></div></div><div class="footer-bottom"><span>© 2026 AI 酋长 Andy. 独立教育与研究性整理。</span><span>不使用 Anthropic 官方标识，不复制第三方文章全文。</span><span>截至 2026-11-10 · 自愿维护</span></div></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="data.js"></script><script src="source-audit.js"></script><script src="app.js"></script>
+<span id="localized-ui" hidden></span>
 </body>
 </html>
