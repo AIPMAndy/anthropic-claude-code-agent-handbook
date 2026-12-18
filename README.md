@@ -26,7 +26,7 @@
 
 **Claude Code 中文教程：Anthropic Agent 与 Claude Code 开源实战手册。含 6 章教程、10 个团队案例、6 类 Agent 架构、108 条官方资料与可复制 Skill/子 Agent 模板；免费开源，非 Anthropic 官方，作者 AI酋长Andy**
 
-- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 作者：AI酋长Andy（AI Chief Andy，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/anthropic-claude-code-agent-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook)
 - 联系：微信 `AIPMAndy`（备注「anthropic-claude-code-agent-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
 - 许可：CC BY 4.0。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
@@ -169,7 +169,7 @@ python3 -m unittest discover -s tests -v
 
 ## 作者
 
-**AI酋长Andy**（Andy Liu，GitHub / X [@AIPMAndy](https://github.com/AIPMAndy)）。星觉科技。手册本身免费开源。
+**AI酋长Andy**（AI Chief Andy，GitHub / X [@AIPMAndy](https://github.com/AIPMAndy)）。星觉科技。手册本身免费开源。
 
 - 微信：`AIPMAndy`（备注「Claude Code」）
 - [查看服务与合作](https://metaver.vip/services)
