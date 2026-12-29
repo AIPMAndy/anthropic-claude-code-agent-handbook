@@ -1,6 +1,6 @@
 # Anthropic Claude Code / Agent：2024–2026 完整实践进化史
 
-> 独立中文研究，由 AI 酋长 Andy 整理。内容基于截至 2026-11-10 的公开资料。官方记录和本站复刻绝不混淆。
+> 独立中文研究，由 AI酋长Andy 整理。内容基于截至 2026-11-10 的公开资料。官方记录和本站复刻绝不混淆。
 
 ## 一、十三个关键节点
 
@@ -95,4 +95,4 @@ Anthropic 公开的 [Cowork 内部团队案例](https://claude.com/resources/gui
 
 - 本项目已整理 [108 条公开链接及 17 个主题](SOURCE-MATRIX.md)，涵盖官方文章、文档、开源仓库。**不是声称知道 Anthropic 的全部内部活动。**
 - 官方文档会持续修订；版本更新以 [Claude Code 官方索引](https://code.claude.com/docs/llms.txt) 为准。
-- 免费教程不要求购买服务。整理者：AI 酋长 Andy；[个人官网](https://metaver.vip/)、[星觉科技](https://www.a6no1.cn/)；业务微信：**AIPMAndy**（请备注 Claude Code）。
+- 免费教程不要求购买服务。整理者：AI酋长Andy；[个人官网](https://metaver.vip/)、[星觉科技](https://www.a6no1.cn/)；业务微信：**AIPMAndy**（请备注 Claude Code）。

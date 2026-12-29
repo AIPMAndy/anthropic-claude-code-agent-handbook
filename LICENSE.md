@@ -2,7 +2,7 @@
 
 本目录原创的脚本、测试和模板代码以 MIT License 授权：
 
-Copyright (c) 2026 AI 酋长 Andy / AIPMAndy
+Copyright (c) 2026 AI酋长Andy / AIPMAndy
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

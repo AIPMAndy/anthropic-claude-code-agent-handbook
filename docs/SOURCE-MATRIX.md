@@ -216,4 +216,4 @@
 
 ## 维护者与商业入口
 
-作者：AI 酋长 Andy。个人官网：https://metaver.vip/ ，星觉科技：https://www.a6no1.cn/ ，公开业务微信：`AIPMAndy`。免费阅读并不需要加微信。
+作者：AI酋长Andy。个人官网：https://metaver.vip/ ，星觉科技：https://www.a6no1.cn/ ，公开业务微信：`AIPMAndy`。免费阅读并不需要加微信。

@@ -10,7 +10,7 @@
     if(!Array.isArray(rows))throw new TypeError("rows must be an array");
     var intro=[
       "Agent Atlas · 官方资料人工复核清单",
-      "整理者：AI 酋长 Andy | https://metaver.vip/",
+      "整理者：AI酋长Andy | https://metaver.vip/",
       "原始资料整理截至：2026-11-10（历史快照；非实时验证）",
       "说明：公开日期不等于链接有效日。请逐条打开官网原文确认版本、适用性和权限。",
       "仅导出当前筛选的 "+rows.length+" 条记录；空白复核栏供人工填写，不自动标记通过。",
