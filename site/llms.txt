@@ -9,6 +9,18 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-21
 
+## 只读练习 · 两条广告的点击率能直接平均吗？
+
+- [看简答与推导](https://aipmandy.github.io/anthropic-claude-code-agent-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/anthropic-claude-code-agent-handbook/?lang=en#worked-example)
+- 模拟输入　按点击次数和展示次数记录三条广告。A 为 10/100，B 为 30/900，C 为 0/0。
+- 预期输出　合并点击率是 4%。先合计再相除，40 次点击 ÷ 1,000 次展示 × 100% = 4%。
+- 例外与边界　C 没有展示，单条点击率无法计算，不能填 0%。缺数据先核对原表，不修改广告。
+- [英文原题](https://aipmandy.github.io/anthropic-claude-code-agent-handbook/?lang=en#practice-check)　rate = 4 · zero = No rate available
+- [延伸阅读 · 团队案例与复核](https://aipmandy.github.io/anthropic-claude-code-agent-handbook/study.html#chapter-2) · [原始资料 · docs/01-ten-teams.md](https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook/blob/main/docs/01-ten-teams.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- How do I combine click-through rates? Clicks and views by ad are A 10/100, B 30/900 and C 0/0. The combined rate is 4%. Divide 40 clicks by 1,000 views and multiply by 100. Do not average the individual rates. Report no rate for C because it has no views. Check missing counts against the source and leave the campaigns unchanged.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
+
 ## 这是什么
 
 从 Anthropic 10 个团队的公开案例，到可以照着做的 Agent 方法。

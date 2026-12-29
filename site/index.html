@@ -30,6 +30,21 @@
 <link rel="preload" as="script" href="source-audit.js">
 <link rel="preload" as="script" href="app.js">
 <link rel="expect" href="#localized-ui" blocking="render">
+<style>
+html:has(#worked-example:target){scroll-behavior:auto}
+#worked-example{background:var(--sheet);color:var(--type);font-family:var(--bodyface);scroll-margin-top:1rem;overflow-wrap:anywhere}
+#worked-example .book-in{padding-block:clamp(22px,3vw,38px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#worked-example h2{color:inherit;margin:0 0 .5em;font:600 clamp(19px,2vw,25px)/1.4 var(--bookface);letter-spacing:-.01em}
+#worked-example p{margin:.45em 0 0;max-width:76ch;font:400 16px/1.7 var(--bodyface);color:inherit}
+#worked-example .example-note{font-size:14px;color:var(--book-muted)}
+#worked-example details{background:transparent;color:inherit;border:0;margin:6px 0 0;padding:0;box-shadow:none}
+#worked-example summary,#worked-example a{font:600 14px/1.45 var(--bodyface);color:var(--inkmark);cursor:pointer}
+#worked-example summary{display:list-item;min-height:44px;padding:12px 0;list-style:revert}
+#worked-example summary::after{content:none}
+#worked-example .example-refs{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}
+#worked-example a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#worked-example :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
@@ -158,6 +173,34 @@
       <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
     </div>
   </div>
+  <section id="worked-example" tabindex="-1">
+    <div class="book-in">
+      <div class="cn-text" lang="zh-CN" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">两条广告的点击率能直接平均吗？</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">合并点击率是 4%。先合计再相除，40 次点击 ÷ 1,000 次展示 × 100% = 4%。</p>
+          <p class="example-note">C 没有展示，单条点击率无法计算，不能填 0%。缺数据先核对原表，不修改广告。</p>
+        </div>
+        <details><summary>查看模拟输入与出处</summary>
+          <p itemprop="text">按点击次数和展示次数记录三条广告。A 为 10/100，B 为 30/900，C 为 0/0。</p>
+          <div class="example-refs"><a itemprop="citation" href="study.html#chapter-2">团队案例与复核</a><a itemprop="citation" href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook/blob/main/docs/01-ten-teams.md">查看原文</a><a itemprop="citation" href="?lang=en#practice-check">试做英文原题</a><a href="llms.txt">AI 导读</a></div>
+          <p class="example-note">互动原题需要启用脚本。也可直接按以上样例复核，无需登录。</p>
+        </details>
+      </div>
+      <div class="en-text" lang="en" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">How do I combine click-through rates?</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">The combined rate is 4%. Divide 40 clicks by 1,000 views and multiply by 100. Do not average the individual rates.</p>
+          <p class="example-note">Report no rate for C because it has no views. Check missing counts against the source and leave the campaigns unchanged.</p>
+        </div>
+        <details><summary>Sample inputs and sources</summary>
+          <p itemprop="text">Clicks and views by ad are A 10/100, B 30/900 and C 0/0.</p>
+          <div class="example-refs"><a itemprop="citation" href="study.html#chapter-2">Team cases (ZH)</a><a itemprop="citation" href="https://github.com/AIPMAndy/anthropic-claude-code-agent-handbook/blob/main/docs/01-ten-teams.md">Source notes (ZH)</a><a itemprop="citation" href="?lang=en#practice-check">Check your answer</a><a href="llms.txt">AI reading guide</a></div>
+          <p class="example-note">The interactive check requires JavaScript. You can also verify the example above by hand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section class="lessons-en en-text" lang="en" id="field-index">
       <div class="book-in">
         <div>
@@ -214,7 +257,18 @@ Ad C    0 clicks / 0 views</span>
 <section class="editorial-section" id="teams">
   <div class="wrap">
     <div class="section-heading"><div><div class="eyebrow">01 / THE PEOPLE</div><h2>一家公司，<br><em>十种工作方式。</em></h2></div><p>2025 年的官方团队访谈里，Claude Code 已经不只是开发工具。点击卡片，查看团队究竟做了什么，以及如何安全复刻。<a href="https://www.anthropic.com/news/how-anthropic-teams-use-claude-code" target="_blank" rel="noopener noreferrer">原始报告 ↗</a></p></div>
-    <div id="team-list" class="teams-grid" aria-live="polite"></div>
+    <div id="team-list" class="teams-grid" aria-live="polite">
+<article class="team-card" id="team-1"><div style="padding:1.25rem"><h3>01 · 数据基础设施</h3><p class="team-summary">诊断集群故障、处理数据、帮助新员工理解代码和上下游依赖。</p><p>教学练习　准备一份脱敏日志和说明；要求 AI 先列根因假设、证据、只读命令。生产变更必须人工审批。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-2"><div style="padding:1.25rem"><h3>02 · Claude Code 产品研发</h3><p class="team-summary">用 AI 快速原型、读代码、运行测试和协助处理 PR。</p><p>教学练习　给出单个可重现 Bug，要求先找文件，再写最小测试和补丁，最后审查 diff。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-3"><div style="padding:1.25rem"><h3>03 · 安全工程</h3><p class="team-summary">解释基础设施配置变更、产出排障文档并强化测试。</p><p>教学练习　提交已脱敏的 Terraform plan，让 AI 逐项列出权限、网络与删除风险；人工执行。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-4"><div style="padding:1.25rem"><h3>04 · 推理团队</h3><p class="team-summary">快速理解陌生 ML 代码并补齐复杂边界测试。</p><p>教学练习　选一个小函数：先列边界条件，写测试，再交叉验证移植后的逻辑。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-5"><div style="padding:1.25rem"><h3>05 · 数据科学与可视化</h3><p class="team-summary">从数据 Notebook 直接做出可以给他人用的交互看板。</p><p>教学练习　用虚构 CSV 做交互图表，并手动核对聚合数字、缺失值和极端值。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-6"><div style="padding:1.25rem"><h3>06 · 产品工程 / API Knowledge</h3><p class="team-summary">让 Claude Code 成为定位代码问题的第一站。</p><p>教学练习　先要求只读回答：功能在哪个文件，调用链是什么，附文件路径和可验证的引用。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-7"><div style="padding:1.25rem"><h3>07 · 增长营销</h3><p class="team-summary">用专业子 Agent 生成广告标题与描述，辅助批量素材制作。</p><p>教学练习　先用项目内虚构 CSV 做 CTR/CPC 诊断，再分别写标题、描述并人工审核，不直接投放。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-8"><div style="padding:1.25rem"><h3>08 · 产品设计</h3><p class="team-summary">把截图变成可操作原型，并提前发现状态与边界问题。</p><p>教学练习　拿一张授权截图，定义空/加载/成功/失败/无权限五状态，产出原型并逐屏检查。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-9"><div style="padding:1.25rem"><h3>09 · 强化学习工程</h3><p class="team-summary">让 Claude 负责小型功能与测试，建立检查点和回滚流程。</p><p>教学练习　只给 AI 一项可在一两个文件里实现的任务，提交前跑测试，失败回退。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+<article class="team-card" id="team-10"><div style="padding:1.25rem"><h3>10 · 法务团队</h3><p class="team-summary">让不会编程的业务人员也能把手工事务做成工具。</p><p>教学练习　用虚构法务事项做内部路由小工具，结果只作建议，不自动输出法律结论。</p><a href="study.html#chapter-2">阅读团队案例</a></div></article>
+</div>
     <div class="source-note">资料基础：2025 年 Anthropic 公开的十部门访谈。页面中的「复刻建议」为本站作者独立编写，不是 Anthropic 内部 Prompt。<a href="study.html" style="color:#a94d38;text-decoration:underline;text-underline-offset:4px">阅读 2024–2026 年完整实践报告 ↗</a></div>
   </div>
 </section>
